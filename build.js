@@ -147,6 +147,7 @@ pages.forEach(function(filename) {
   var dealsAll = dealsFile.deals;
   var dealsFee = dealsFile.fee; // the buyer fee when these deals closed (not today's fee)
   var dealsEsc = function(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var dealPrice = function(d) { return d.price ? ' &middot; $' + Number(d.price).toLocaleString('en-CA') : ''; };
   var dealOutcome = function(d) {
     if (d.amount) return { lead: d.lead, amount: d.amount, tail: d.tail };
     return { lead: 'Buyer received about', amount: '$' + (Math.round((d.price * (d.commission || 0.025) - dealsFee) / 100) * 100).toLocaleString('en-CA'), tail: 'in cashback' };
@@ -164,7 +165,7 @@ pages.forEach(function(filename) {
         '        <div class="deal-info">\n' +
         '          <span class="deal-tag">' + dealsEsc(d.type) + '</span>\n' +
         '          <div class="deal-location">' + dealsEsc(d.neighbourhood) + ', ' + dealsEsc(d.city) + '</div>\n' +
-        '          <p class="deal-desc">' + dealsEsc(d.property) + '</p>\n' +
+        '          <p class="deal-desc">' + dealsEsc(d.property) + dealPrice(d) + '</p>\n' +
         '          <div class="deal-out"><span class="deal-lead">' + dealsEsc(o.lead) + '</span><span class="deal-amt">' + dealsEsc(o.amount) + '</span><span class="deal-tail">' + dealsEsc(o.tail) + '</span></div>\n' +
         '        </div>\n' +
         '      </div>';
@@ -184,7 +185,7 @@ pages.forEach(function(filename) {
     var iconCondo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>';
     var dealsGrid = dealsAll.map(function(d) {
       var o = dealOutcome(d), lead = o.lead, amount = o.amount, tail = o.tail;
-      var spec = esc(d.property);
+      var spec = esc(d.property) + dealPrice(d);
       var photo = d.image
         ? '<img src="' + esc(d.image) + '" alt="' + esc(d.neighbourhood + ', ' + d.city) + '" width="400" height="210" loading="lazy"/>'
         : '<div class="rd-tile">' + (/condo/i.test(d.property) ? iconCondo : icon) + '<span class="rd-tile-city">' + esc(d.city) + '</span><span class="rd-tile-type">' + esc(d.property) + '</span></div>';
