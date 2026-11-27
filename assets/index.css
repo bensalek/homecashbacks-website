@@ -829,7 +829,7 @@ footer a{color:var(--cta);text-decoration:none}
 @media(max-width:400px){.top-btn-wa{padding:8px 10px}}
 
 .trust-inner{max-width:980px;margin:0 auto}
-.trust-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-top:1.5rem}
+.trust-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem}
 .trust-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:2rem}
 .trust-card-q{font-size:18px;font-weight:600;color:var(--white);margin:0 0 1rem;line-height:1.4;letter-spacing:-.2px}
 .trust-card-a{font-size:15px;color:rgba(232,237,245,.8);line-height:1.8;margin:0}
