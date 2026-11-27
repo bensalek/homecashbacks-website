@@ -432,7 +432,7 @@ footer{background:#1a2332;padding:2.5rem 2rem 1.5rem}
             <div class="calc-line"><span class="calc-line-label" id="cb-total-label">Total buyer agent commission</span><span class="calc-line-val" id="cb-total">—</span></div>
             <div class="calc-line"><span class="calc-line-label">HomeCashbacks flat fee</span><span class="calc-line-val" id="cb-fee">−{{BUYER_FEE}}</span></div>
             <div class="calc-line-total"><span id="cb-result-label">You receive</span><span id="cb-result">—</span></div>
-            <p class="calc-disclaimer" id="cb-disclaimer">Cashback arrives 6 to 8 weeks after closing. Estimate only, actual commission is set by the seller.</p>
+            <p class="calc-disclaimer" id="cb-disclaimer">Cashback is paid after closing. Estimate only, actual commission is set by the seller.</p>
           </div>
         </div>
       </div>
@@ -610,7 +610,7 @@ function calcCashback(){
     document.getElementById('cb-total').textContent=fmtC(commission);
     document.getElementById('cb-result-label').textContent='You receive';
     document.getElementById('cb-result').textContent=fmtC(net);
-    document.getElementById('cb-disclaimer').textContent='Cashback arrives 6 to 8 weeks after closing. Estimate only, actual commission is set by the seller.';
+    document.getElementById('cb-disclaimer').textContent='Cashback is paid after closing. Estimate only, actual commission is set by the seller.';
   }else{
     document.getElementById('cb-comm-label').textContent='Listing commission rate';
     document.getElementById('cb-comm-note').textContent='Standard rate charged by a traditional listing agent. 2.5% is typical in the GTA.';
@@ -670,7 +670,7 @@ const FAQ_MONTHLY=[
   {q:'What is included in the true monthly cost of owning a home?',a:'Most buyers only think about the mortgage payment, but monthly ownership costs more than that. Property tax in the GTA typically runs $400 to $800 per month depending on location and assessed value. Utilities (hydro, gas, water) average $110 to $220 per month for a condo, since heat and water are often bundled into condo fees, versus $400 or more for a house. Home insurance runs $30 to $60 per month for a condo, since the building itself is covered by condo fees, versus $150 to $200 per month for a house. If you are buying a condo, monthly fees in Toronto often run $500 to $1,200 or more on top of that. The calculator above adjusts its defaults automatically based on the property type you select. Ready to start the process? Use our <a href="/checklist.html" style="color:var(--cta);text-decoration:none;font-weight:500">home buyer checklist</a>.'},
   {q:'How is my monthly mortgage payment calculated?',a:'Your payment depends on four things: purchase price, down payment, interest rate, and amortization period. A longer amortization lowers your monthly payment but you pay more interest over time. A shorter amortization means a higher payment but you build equity faster and pay less interest overall. The calculator shows the principal and interest portion of your payment, which is the same number your lender will give you once your rate is confirmed.'},
   {q:'How does amortization length affect my monthly costs?',a:'A 25-year amortization is the standard for insured mortgages in Canada. Going to 30 years reduces your monthly payment but costs more in interest over the life of the loan and slows equity growth. Dropping to 20 years raises your monthly payment but saves a lot in interest. Use the calculator to compare all three side by side.'},
-  {q:'How does HomeCashbacks reduce the cost of buying?',a:'The seller pays a buyer agent commission of roughly 2.5% of the purchase price. HomeCashbacks takes a flat {{BUYER_FEE}} from that and sends you everything above it after closing. On a $900,000 home you would get back roughly {{CBR:900000}}. You still get full service: showings, offer writing, negotiation, and closing support. Cashback arrives 6 to 8 weeks after your closing date.'},
+  {q:'How does HomeCashbacks reduce the cost of buying?',a:'The seller pays a buyer agent commission of roughly 2.5% of the purchase price. HomeCashbacks takes a flat {{BUYER_FEE}} from that and sends you everything above it after closing. On a $900,000 home you would get back roughly {{CBR:900000}}. You still get full service: showings, offer writing, negotiation, and closing support. Cashback is paid after your closing date.'},
 ];
 
 const FAQ_CASHBACK=[
