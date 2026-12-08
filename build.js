@@ -371,7 +371,7 @@ console.log('\n✓ Build complete — ' + pages.length + ' pages assembled into 
     html = html.replace(/{{CALC_DEFAULT}}/g, city.calcDefault);
     html = html.replace(/{{GEO_LAT}}/g, city.geo.lat);
     html = html.replace(/{{GEO_LNG}}/g, city.geo.lng);
-    html = html.replace(/{{DATA_DATE_ISO}}/g, '2026-10-24');
+    html = html.replace(/{{DATA_DATE_ISO}}/g, '2026-12-08');
 
     // Formatted calc default
     html = html.replace(/{{CALC_DEFAULT_FMT}}/g,
@@ -519,7 +519,7 @@ console.log('\n✓ Build complete — ' + pages.length + ' pages assembled into 
       '</div>';
     html = html.replace('{{DISTRICT_STRIP}}', districtStrip);
     html = html.replace(/{{LALEH}}/g, nbr.laleh);
-    html = html.replace(/{{DATA_DATE_ISO}}/g, '2026-10-24');
+    html = html.replace(/{{DATA_DATE_ISO}}/g, '2026-12-08');
     html = html.replace(/{{CALC_DEFAULT}}/g, nbr.calcDefault);
     html = html.replace(/{{CALC_DEFAULT_FMT}}/g,
       Math.round(nbr.calcDefault).toLocaleString('en-CA'));

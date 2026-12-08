@@ -136,8 +136,11 @@ function serve() {
   const hrefs = await p.$$eval('#local-facts a', a => a.map(x => x.getAttribute('href'))); ok(hrefs.every(h => fs.existsSync(path.join(DIST, h))), 'table links point to real pages');
   ok((await p.locator('#local-facts p:has-text("Recent deals")').count()) === 0, 'no empty "Recent deals" line (fill localFacts.comps in data/cities.json to show it)');
   await p._ctx.close();
+  p = await open(); await p.goto(base + '/brampton-cashback-realtor.html');
+  ok(/Buy in Brampton/.test(await p.textContent('h1')) && (await p.locator('#local-facts').count()) === 0, 'other cities keep the old H1 and no local-facts block');
+  await p._ctx.close();
   p = await open(); await p.goto(base + '/mississauga-cashback-realtor.html');
-  ok(/Buy in Mississauga/.test(await p.textContent('h1')) && (await p.locator('#local-facts').count()) === 0, 'other cities keep the old H1 and no local-facts block');
+  ok(/Cash back realtor Mississauga/.test(await p.textContent('h1')) && (await p.locator('#local-facts').count()) === 1, 'Mississauga page targets "cash back realtor Mississauga" and shows the local-facts block');
   await p._ctx.close();
 
   section('Homepage hero');
@@ -219,22 +222,22 @@ function serve() {
   const mortgageLinkers = htmlFiles.filter(f => read(f).includes('href="/cashback-realtor-vs-cashback-mortgage.html"') && f !== 'cashback-realtor-vs-cashback-mortgage.html');
   ok(mortgageLinkers.length >= 6, 'cashback-vs-mortgage page is linked from ' + mortgageLinkers.length + ' pages (need 6+)');
 
-  section('Market data (TRREB September 2026)');
+  section('Market data (TRREB November 2026)');
   const cityFiles = htmlFiles.filter(f => /-cashback-realtor\.html$/.test(f) && f !== 'toronto-listing-agent.html');
   const staleMonth = [], badCashback = [];
   cityFiles.forEach(f => { const h = read(f);
-    if (!/September 2026/.test(h) || /August 2026|July 2026/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) staleMonth.push(f);
+    if (!/November 2026/.test(h) || /September 2026|October 2026|August 2026|July 2026/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) staleMonth.push(f);
     const m = /average sale price (?:in|across)[^$]*\$([\d,]+)/.exec(h.replace(/<[^>]+>/g, ' ')); const c = /Average cashback[^$]*\$([\d,]+)|\$([\d,]+)<\/[^>]*>\s*<[^>]*>[^<]*(?:avg|average) cashback/i.exec(h);
     if (m) { const exp = Math.round(parseInt(m[1].replace(/,/g, ''), 10) * 0.025 - BUYER).toLocaleString('en-US'); if (!h.includes('$' + exp)) badCashback.push(f + ' expects $' + exp); } });
-  ok(cityFiles.length >= 20 && staleMonth.length === 0, cityFiles.length + ' city pages all cite September 2026 and none still cite August/July: ' + staleMonth.slice(0, 4).join(', '));
+  ok(cityFiles.length >= 20 && staleMonth.length === 0, cityFiles.length + ' city pages all cite November 2026 and none still cite an older month: ' + staleMonth.slice(0, 4).join(', '));
   ok(badCashback.length === 0, 'each city page shows the cashback worked out from its own average price (avg x 2.5% - the buyer fee): ' + badCashback.slice(0, 3).join(' | '));
-  ok(/September 2026/.test(read('toronto-market-trends.html')) && !/August 2026(?!\\?'s)/.test(read('toronto-market-trends.html').replace(/August 2026\\?'s/g, '').replace(/Change from August 2026/g, '')) && /\$1,006,409/.test(read('toronto-market-trends.html')), 'market trends page shows September 2026 and the GTA average $1,006,409');
+  ok(/November 2026/.test(read('toronto-market-trends.html')) && !/September 2026|August 2026/.test(read('toronto-market-trends.html')) && /\$991,853/.test(read('toronto-market-trends.html')), 'market trends page shows November 2026 and the GTA average $991,853');
 
   const nbrData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'neighbourhoods.json'), 'utf8'));
   const nbrBad = [];
   nbrData.neighbourhoods.forEach(n => { const h = read(n.slug + '.html'); const avg = '$' + n.district.avg.toLocaleString('en-CA');
-    if (!/September 2026/.test(h) || /July 2026|August 2026/.test(h) || !h.includes('District ' + n.district.code) || !h.includes(avg) || !/across <strong>\d+<\/strong> sales/.test(h) || !/Typical price ranges/.test(h)) nbrBad.push(n.slug); });
-  ok(nbrData.neighbourhoods.length === 12 && nbrBad.length === 0, 'all 12 neighbourhood pages show the TRREB September 2026 district figures and label the price ranges as estimates: ' + nbrBad.join(', '));
+    if (!/November 2026/.test(h) || /September 2026|October 2026|July 2026|August 2026/.test(h) || !h.includes('District ' + n.district.code) || !h.includes(avg) || !/across <strong>\d+<\/strong> sales/.test(h) || !/Typical price ranges/.test(h)) nbrBad.push(n.slug); });
+  ok(nbrData.neighbourhoods.length === 12 && nbrBad.length === 0, 'all 12 neighbourhood pages show the TRREB November 2026 district figures and label the price ranges as estimates: ' + nbrBad.join(', '));
 
   section('Brokerage name');
   ok(!htmlFiles.some(f => /Realty Plus/i.test(read(f))) && !/Realty Plus/i.test(fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8')), 'the brokerage is always named Smart Brokerages (no "Realty Plus" anywhere)');
