@@ -67,7 +67,7 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--ink);line-h
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.08);padding-top:1.25rem;flex-wrap:nowrap}
 .hero-stat{text-align:center}
 .hero-stat-val{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2vw,22px);font-weight:600;color:var(--white);line-height:1}
-.hero-stat-label{font-size:12px;color:rgba(232,237,245,.38);margin-top:.2rem;white-space:nowrap}
+.hero-stat-label{font-size:13px;color:rgba(232,237,245,.6);margin-top:.2rem;white-space:nowrap}
 .hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(28,134,78,.15);color:var(--cta);font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:3px;margin-bottom:0;width:fit-content;max-width:100%;white-space:normal}
 .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,8vw,50px);font-weight:600;color:var(--white);line-height:1.1;margin-bottom:0;position:relative;z-index:1}
 .hero h1 em{font-style:italic;color:rgba(232,237,245,1)}
@@ -112,7 +112,7 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--ink);line-h
 .trust-title{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,32px);font-weight:600;color:var(--white);line-height:1.15;margin-bottom:2rem}
 
 .calc-banner{text-align:center;background:var(--dark);border:none;border-radius:6px;padding:1.75rem 2rem;margin-bottom:1.75rem}
-.calc-banner-label{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:.35rem}
+.calc-banner-label{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:.35rem}
 .calc-banner-amt{font-size:54px;font-weight:700;color:var(--cta);line-height:1;letter-spacing:-2px}
 .calc-banner-sub{font-size:14px;color:rgba(255,255,255,.5);margin-top:.35rem}
 .calc-card{background:var(--white);border-radius:6px;padding:1.75rem 2rem}
@@ -232,7 +232,7 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--ink);line-h
 .hook-card{border-radius:4px;padding:1.2rem;margin:1rem 0;display:flex;align-items:flex-start;gap:.9rem}
 .hook-card.realtor{background:var(--charcoal)}
 .hook-card.mortgage{background:var(--dark-green-tint)}
-.hook-label{font-size:12px;font-weight:500;letter-spacing:.9px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.25rem}
+.hook-label{font-size:12px;font-weight:500;letter-spacing:.9px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:.25rem}
 .hook-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--white);margin-bottom:.25rem;line-height:1.2}
 .hook-desc{font-size:13px;color:rgba(255,255,255,.65);line-height:1.5;margin-bottom:.75rem}
 .hook-cta{display:inline-flex;align-items:center;gap:5px;padding:8px 15px;border-radius:4px;font-size:12px;font-weight:500;border:none;cursor:pointer;font-family:'Rubik',sans-serif}
@@ -275,7 +275,7 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--ink);line-h
 .calc-select{border:1.5px solid var(--bg3);border-radius:4px;background:var(--bg);font-size:13px;font-family:'Rubik',sans-serif;color:var(--ink);padding:0 10px;height:38px;outline:none;cursor:pointer}
 .calc-select:focus{border-color:var(--charcoal)}
 .calc-results{background:var(--charcoal);border-radius:4px;padding:1.4rem}
-.calc-results-title{font-size:12px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.9rem}
+.calc-results-title{font-size:12px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:.9rem}
 .calc-line{display:flex;justify-content:space-between;align-items:baseline;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.06);gap:1rem}
 .calc-line-label{font-size:14px;color:rgba(255,255,255,.5);line-height:1.4}
 .calc-line-val{font-size:14px;font-weight:500;color:var(--white);white-space:nowrap}
@@ -284,7 +284,7 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--ink);line-h
 .calc-line-total span:first-child{font-size:14px;font-weight:500;color:rgba(255,255,255,.7)}
 .calc-line-total span:last-child{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--cta);white-space:nowrap}
 .calc-warning{background:rgba(192,57,43,.15);border-left:2px solid var(--red-border);padding:.6rem .9rem;border-radius:0 4px 4px 0;font-size:12px;color:rgba(255,190,170,.85);line-height:1.5;margin:.6rem 0}
-.calc-disclaimer{font-size:12px;color:rgba(255,255,255,.22);line-height:1.5;margin-top:.6rem}
+.calc-disclaimer{font-size:12px;color:rgba(255,255,255,.6);line-height:1.5;margin-top:.6rem}
 
 /* RESOURCES */
 .resources-section{background:var(--white);border-top:1px solid var(--border)}
@@ -324,17 +324,17 @@ footer{background:var(--dark);padding:2.5rem 2rem 1.5rem}
 .foot-agent{display:flex;align-items:center;gap:1rem}
 .foot-headshot{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:center 15%;border:2.5px solid var(--cta);flex-shrink:0}
 .foot-agent-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--white);margin-bottom:.2rem}
-.foot-agent-title{font-size:12px;color:rgba(255,255,255,.35);line-height:1.6}
+.foot-agent-title{font-size:12px;color:rgba(255,255,255,.6);line-height:1.6}
 .foot-agent-badge{display:inline-block;background:rgba(28,134,78,.12);color:var(--cta);font-size:12px;font-weight:600;padding:2px 8px;border-radius:3px;margin-top:.3rem}
 .foot-links{display:flex;flex-direction:column;gap:.35rem;padding-left:2rem;border-left:1px solid rgba(255,255,255,.08)}
-.foot-links a{font-size:12px;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+.foot-links a{font-size:12px;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
 .foot-links a:hover{color:var(--cta)}
 .foot-cta{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
 .foot-cta-btn{background:var(--cta);color:var(--cta-text);font-size:13px;font-weight:700;padding:10px 22px;border-radius:4px;border:none;cursor:pointer;font-family:'Rubik',sans-serif;transition:opacity .2s;white-space:nowrap}
 .foot-cta-btn:hover{opacity:.85}
-.foot-cta-sub{font-size:12px;color:rgba(255,255,255,.25)}
-.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.25rem;max-width:980px;margin:0 auto;font-size:12px;color:rgba(255,255,255,.2)}
-.foot-social-link{color:rgba(255,255,255,.35);display:inline-flex;align-items:center;gap:4px;font-size:12px;text-decoration:none;transition:color .2s}
+.foot-cta-sub{font-size:12px;color:rgba(255,255,255,.6)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.25rem;max-width:980px;margin:0 auto;font-size:12px;color:rgba(255,255,255,.6)}
+.foot-social-link{color:rgba(255,255,255,.6);display:inline-flex;align-items:center;gap:4px;font-size:12px;text-decoration:none;transition:color .2s}
 .foot-social-link:hover{color:var(--cta)}
 @media(max-width:768px){
   .foot-inner{grid-template-columns:1fr;gap:1.5rem}
@@ -343,9 +343,9 @@ footer{background:var(--dark);padding:2.5rem 2rem 1.5rem}
   .foot-bottom{flex-direction:column;gap:.75rem;align-items:flex-start}
 }
 .foot-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--white);margin-bottom:.4rem}
-footer p{font-size:12px;color:rgba(255,255,255,.35);line-height:1.8}
+footer p{font-size:12px;color:rgba(255,255,255,.6);line-height:1.8}
 footer a{color:var(--cta);text-decoration:none}
-.foot-disclaimer{font-size:12px;color:rgba(255,255,255,.2)!important;line-height:1.6!important;max-width:700px;margin:.9rem auto 0!important;border-top:1px solid rgba(255,255,255,.08);padding-top:.9rem}
+.foot-disclaimer{font-size:12px;color:rgba(255,255,255,.6)!important;line-height:1.6!important;max-width:700px;margin:.9rem auto 0!important;border-top:1px solid rgba(255,255,255,.08);padding-top:.9rem}
 
 /* DESKTOP IMPROVEMENTS */
 @media(min-width:1100px){
@@ -833,7 +833,7 @@ footer a{color:var(--cta);text-decoration:none}
 .trust-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:2rem}
 .trust-card-q{font-size:18px;font-weight:600;color:var(--white);margin:0 0 1rem;line-height:1.4;letter-spacing:-.2px}
 .trust-card-a{font-size:15px;color:rgba(232,237,245,.8);line-height:1.8;margin:0}
-.trust-guide-link{margin-top:1.5rem;font-size:13px;color:rgba(232,237,245,.45)}
+.trust-guide-link{margin-top:1.5rem;font-size:13px;color:rgba(232,237,245,.6)}
 @media(max-width:768px){
   .trust-cards{
     display:flex;
@@ -857,11 +857,11 @@ footer a{color:var(--cta);text-decoration:none}
   }
 }
 
-.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:auto;height:58px;border-radius:29px;background:var(--wa-green);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 20px 0 16px;text-decoration:none;transition:transform .2s,background .2s;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap}
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:56px;height:56px;border-radius:50%;background:var(--wa-green);display:flex;align-items:center;justify-content:center;gap:0;padding:0;text-decoration:none;transition:transform .2s,background .2s;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap}
 .wa-float:hover{transform:scale(1.05);background:var(--wa-green-hover)}
 .wa-tooltip{display:none}
-.wa-label{color:var(--ink);font-size:14px;font-weight:600;font-family:'Rubik',sans-serif;white-space:nowrap}
-@media(max-width:768px){.wa-float{bottom:20px;right:16px;height:52px;padding:0 16px 0 12px;gap:8px}.wa-label{font-size:13px}}
+.wa-label{display:none}
+@media(max-width:768px){.wa-float{bottom:16px;right:16px;width:52px;height:52px}}
 /* ── WHY WE EXIST (redesigned) ──────────────────────────── */
 .why-section{background:var(--white);border-top:1px solid var(--border);padding:3rem 2rem}
 .why-inner{max-width:860px;margin:0 auto}
@@ -936,7 +936,7 @@ footer a{color:var(--cta);text-decoration:none}
 .flow-start{background:var(--dark);border-radius:8px;padding:1.1rem 1.5rem;text-align:center;margin-bottom:.75rem}
 .flow-start-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.3rem}
 .flow-start-val{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--white)}
-.flow-start-desc{font-size:17px;color:rgba(255,255,255,.4);margin-top:.2rem}
+.flow-start-desc{font-size:17px;color:rgba(255,255,255,.6);margin-top:.2rem}
 .flow-arrow{text-align:center;color:rgba(26,35,50,.6);margin:.5rem 0;display:flex;justify-content:center}
 
 /* Column headers */
@@ -965,7 +965,7 @@ footer a{color:var(--cta);text-decoration:none}
 
 /* Text inside nodes */
 .flow-step{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--taupe)}
-.flow-step.us{color:rgba(255,255,255,.45)}
+.flow-step.us{color:rgba(255,255,255,.6)}
 .flow-step.bad{color:var(--red-text)}
 .flow-step.good{color:rgba(255,255,255,.7)}
 .flow-title{font-size:15px;font-weight:600;color:var(--ink);line-height:1.25;margin-top:.1rem}
@@ -1006,7 +1006,7 @@ footer a{color:var(--cta);text-decoration:none}
 .guide-card-link--all{background:var(--dark);border-color:transparent;flex:0 0 auto;justify-content:center;min-width:120px}
 .guide-card-link--all:hover{border-color:transparent;box-shadow:0 4px 16px rgba(26,35,50,.25);opacity:.9}
 .guide-card-link--all .guide-card-link-title{color:var(--white)}
-.guide-card-link--all .guide-card-link-desc{color:rgba(255,255,255,.4)}
+.guide-card-link--all .guide-card-link-desc{color:rgba(255,255,255,.6)}
 
 /* Mobile: stack as 2x2 grid */
 @media(max-width:680px){
@@ -1028,3 +1028,12 @@ footer a{color:var(--cta);text-decoration:none}
   .hero-sub-sm{color:#ffffff!important;background:none!important;padding:0!important;font-size:14px!important;text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 8px rgba(0,0,0,.5)}
 }
 .hero-text-col{padding:3.5rem 3rem;display:flex;flex-direction:column;justify-content:center;gap:.85rem;position:relative;z-index:2;max-width:620px}
+/* ── UX pass: calculator link in hero, bigger tap targets on phone ── */
+.hero-calc-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#fff;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.55)}
+.hero-calc-link:hover{text-decoration-color:var(--cta)}
+@media(max-width:768px){
+  .hero-btns{flex-direction:column;align-items:stretch;gap:2px}
+  .hero-calc-link{justify-content:center}
+  .trust-guide-link a,.deals-more a,.trust-card-a a,.meet-content a[href*="our-story"]{display:inline-block;padding:11px 4px;line-height:1.3}
+  .trust-guide-link{line-height:1.2}
+}
