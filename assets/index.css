@@ -1037,9 +1037,3 @@ footer a{color:var(--cta);text-decoration:none}
   .deals-more a,.trust-card-a a,.meet-content a[href*="our-story"]{display:inline-block;padding:11px 4px;line-height:1.3}
 }
 
-/* Trust section link rows: tidy wrapped chips (no dangling separators) */
-.trust-guide-link{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .6rem}
-.trust-guide-link a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;line-height:1.3}
-.trust-guide-link a:hover{border-color:var(--cta)}
-.trust-guide-link > :first-child{flex-basis:auto}
-@media(max-width:768px){.trust-guide-link{margin-top:1.25rem}.trust-guide-link a{min-height:44px;padding:8px 14px}}

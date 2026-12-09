@@ -321,3 +321,8 @@ footer a{color:var(--cta);text-decoration:none}
 
 /* ── UX pass: 44px tap target for the top-bar button on phone ── */
 @media(max-width:768px){.top-btn{min-height:44px;padding-top:12px;padding-bottom:12px}}
+
+@media(max-width:768px){.foot-links-list a{display:inline-block;padding:5px 0}}
+.foot-qa{grid-column:1/-1;padding-top:1.25rem;border-top:1px solid var(--border-on-dark)}
+.foot-qa .foot-links-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem 1.5rem}
+@media(max-width:768px){.foot-qa .foot-links-list{grid-template-columns:1fr 1fr;gap:0 1rem}}
