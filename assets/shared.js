@@ -423,3 +423,12 @@ document.addEventListener('click', function (e) {
   window.addEventListener('load', wrapWideTables);
   window.addEventListener('resize', later);
 })();
+
+// Footer "Common questions": open on desktop, collapsed (tap to open) on phones
+(function () {
+  function setFooterQa() {
+    var d = document.getElementById('foot-qa');
+    if (d && window.matchMedia && window.matchMedia('(min-width:769px)').matches) d.open = true;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setFooterQa); else setFooterQa();
+})();
