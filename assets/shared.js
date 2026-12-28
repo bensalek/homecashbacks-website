@@ -434,8 +434,8 @@ document.addEventListener('click', function (e) {
 })();
 
 // ── Cookie notice ─────────────────────────────────────────────────────────
-// Tracking (Google Analytics, Microsoft Clarity, HubSpot tracking) runs by default; the notice lets a visitor
-// decline. The choice is kept in this browser (localStorage "hc_consent": "accepted" or "declined").
+// Tracking (Google Analytics, Microsoft Clarity, HubSpot tracking) runs by default; a visitor can opt out through
+// "Cookie settings" in the footer (no pop-up on arrival). The choice is kept in this browser (localStorage "hc_consent": "accepted" or "declined").
 // Declining stops the trackers on this page right away and keeps them from loading on later pages (see head.html).
 (function () {
   var KEY = 'hc_consent';
@@ -482,6 +482,5 @@ document.addEventListener('click', function (e) {
     var first = b.querySelector('.hc-consent-btn'); if (first && window.matchMedia && window.matchMedia('(pointer:fine)').matches) { try { first.focus({ preventScroll: true }); } catch (e) {} }
   }
   window.hcOpenConsent = function () { hide(); show(); };
-  function init() { if (get() !== 'accepted' && get() !== 'declined') show(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  // No pop-up on arrival: the notice only opens when a visitor taps "Cookie settings" in the footer.
 })();

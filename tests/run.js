@@ -333,14 +333,15 @@ function serve() {
   await p._ctx.close();
 
 
-  section('Cookie notice (opt-out)');
+  section('Cookie settings (opt-out, no pop-up)');
   {
     const trackers = p => p.evaluate(() => ({ ga: !!document.querySelector('script[src*="googletagmanager.com"]'), hs: !!document.querySelector('script[src*="hs-scripts.com"]'), cl: !!document.querySelector('script[src*="clarity.ms"]') }));
     p = await open(390, null, false, false); await p.goto(base + '/Index.html'); await p.waitForTimeout(500);
-    const shown = await p.locator('#hc-consent').isVisible();
     const t1 = await trackers(p);
+    ok(!(await p.locator('#hc-consent').count()) && t1.ga && t1.hs && t1.cl, 'first visit: no pop-up, and tracking runs by default (implied consent)');
+    await p.evaluate(() => document.querySelector('.foot-cookie-btn').click()); await p.waitForTimeout(200);
     const btnH = await p.locator('.hc-consent-btn').evaluateAll(b => b.map(x => Math.round(x.getBoundingClientRect().height)));
-    ok(shown && t1.ga && t1.hs && t1.cl && btnH.length === 2 && btnH.every(h => h >= 44), 'first visit: notice shows with Decline and Accept (44px+), and tracking runs by default (implied consent)');
+    ok(await p.locator('#hc-consent').isVisible() && btnH.length === 2 && btnH.every(h => h >= 44), 'footer "Cookie settings" opens the notice with Decline and Accept (44px+)');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'cookie notice causes no sideways scrolling at 390px');
     await p.click('.hc-consent-btn[data-c="declined"]'); await p.waitForTimeout(200);
     ok(!(await p.locator('#hc-consent').count()) && (await p.evaluate(() => localStorage.getItem('hc_consent'))) === 'declined' && (await p.evaluate(() => window['ga-disable-G-068EB5V10X'])) === true, 'Decline hides the notice, saves the choice and switches Google Analytics off');
@@ -348,13 +349,14 @@ function serve() {
     const t2 = await trackers(p);
     ok(!t2.ga && !t2.hs && !t2.cl && !(await p.locator('#hc-consent').count()), 'after declining, Google Analytics, HubSpot tracking and Clarity do not load and the notice stays away');
     await p.evaluate(() => document.querySelector('.foot-cookie-btn').click()); await p.waitForTimeout(200);
-    ok(await p.locator('#hc-consent').isVisible(), 'footer "Cookie settings" reopens the notice');
+    await p.evaluate(() => document.querySelector('.foot-cookie-btn').click()); await p.waitForTimeout(200);
+    ok(await p.locator('#hc-consent').isVisible(), 'Cookie settings reopens the notice after declining');
     await p.click('.hc-consent-btn[data-c="accepted"]'); await p.reload(); await p.waitForTimeout(400);
     const t3 = await trackers(p);
     ok(t3.ga && t3.hs && t3.cl && !(await p.locator('#hc-consent').count()), 'Accept after declining turns tracking back on from the next page');
     await p._ctx.close();
     p = await open(1280, null, false, false); await p.goto(base + '/Index.html'); await p.waitForTimeout(400);
-    ok(await p.locator('#hc-consent').isVisible() && (await p.locator('.foot-cookie-btn').count()) === 1, 'desktop: notice shows and the footer has Cookie settings');
+    ok(!(await p.locator('#hc-consent').count()) && (await p.locator('.foot-cookie-btn').count()) === 1, 'desktop: no pop-up, and the footer has Cookie settings');
     await p._ctx.close();
   }
   section('Privacy policy');
