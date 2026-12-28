@@ -71,8 +71,9 @@ function serve() {
   const { s: server, base } = await serve();
   let browser;
   try { browser = await pw.chromium.launch(); } catch (e) { browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/opt/pw-browsers/chromium' }); }
-  const open = async (w = 390, init, dev = false) => {
+  const open = async (w = 390, init, dev = false, consent = true) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: 800 } });
+    if (consent) await ctx.addInitScript('try{localStorage.setItem("hc_consent","accepted")}catch(e){}');   // keep the cookie notice out of the way of other tests
     if (!dev) await ctx.addInitScript('window.HC_FORCE_PROD = true;');   // exercise the live-site code path (HubSpot, analytics)
     if (init) await ctx.addInitScript(init);
     const p = await ctx.newPage();
@@ -136,8 +137,11 @@ function serve() {
   const hrefs = await p.$$eval('#local-facts a', a => a.map(x => x.getAttribute('href'))); ok(hrefs.every(h => fs.existsSync(path.join(DIST, h))), 'table links point to real pages');
   ok((await p.locator('#local-facts p:has-text("Recent deals")').count()) === 0, 'no empty "Recent deals" line (fill localFacts.comps in data/cities.json to show it)');
   await p._ctx.close();
+  p = await open(); await p.goto(base + '/brampton-cashback-realtor.html');
+  ok(/Buy in Brampton/.test(await p.textContent('h1')) && (await p.locator('#local-facts').count()) === 0, 'other cities keep the old H1 and no local-facts block');
+  await p._ctx.close();
   p = await open(); await p.goto(base + '/mississauga-cashback-realtor.html');
-  ok(/Buy in Mississauga/.test(await p.textContent('h1')) && (await p.locator('#local-facts').count()) === 0, 'other cities keep the old H1 and no local-facts block');
+  ok(/Cash back realtor Mississauga/.test(await p.textContent('h1')) && (await p.locator('#local-facts').count()) === 1, 'Mississauga page targets "cash back realtor Mississauga" and shows the local-facts block');
   await p._ctx.close();
 
   section('Homepage hero');
@@ -219,22 +223,22 @@ function serve() {
   const mortgageLinkers = htmlFiles.filter(f => read(f).includes('href="/cashback-realtor-vs-cashback-mortgage.html"') && f !== 'cashback-realtor-vs-cashback-mortgage.html');
   ok(mortgageLinkers.length >= 6, 'cashback-vs-mortgage page is linked from ' + mortgageLinkers.length + ' pages (need 6+)');
 
-  section('Market data (TRREB September 2026)');
+  section('Market data (TRREB November 2026)');
   const cityFiles = htmlFiles.filter(f => /-cashback-realtor\.html$/.test(f) && f !== 'toronto-listing-agent.html');
   const staleMonth = [], badCashback = [];
   cityFiles.forEach(f => { const h = read(f);
-    if (!/September 2026/.test(h) || /August 2026|July 2026/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) staleMonth.push(f);
+    if (!/November 2026/.test(h) || /September 2026|October 2026|August 2026|July 2026/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) staleMonth.push(f);
     const m = /average sale price (?:in|across)[^$]*\$([\d,]+)/.exec(h.replace(/<[^>]+>/g, ' ')); const c = /Average cashback[^$]*\$([\d,]+)|\$([\d,]+)<\/[^>]*>\s*<[^>]*>[^<]*(?:avg|average) cashback/i.exec(h);
     if (m) { const exp = Math.round(parseInt(m[1].replace(/,/g, ''), 10) * 0.025 - BUYER).toLocaleString('en-US'); if (!h.includes('$' + exp)) badCashback.push(f + ' expects $' + exp); } });
-  ok(cityFiles.length >= 20 && staleMonth.length === 0, cityFiles.length + ' city pages all cite September 2026 and none still cite August/July: ' + staleMonth.slice(0, 4).join(', '));
+  ok(cityFiles.length >= 20 && staleMonth.length === 0, cityFiles.length + ' city pages all cite November 2026 and none still cite an older month: ' + staleMonth.slice(0, 4).join(', '));
   ok(badCashback.length === 0, 'each city page shows the cashback worked out from its own average price (avg x 2.5% - the buyer fee): ' + badCashback.slice(0, 3).join(' | '));
-  ok(/September 2026/.test(read('toronto-market-trends.html')) && !/August 2026(?!\\?'s)/.test(read('toronto-market-trends.html').replace(/August 2026\\?'s/g, '').replace(/Change from August 2026/g, '')) && /\$1,006,409/.test(read('toronto-market-trends.html')), 'market trends page shows September 2026 and the GTA average $1,006,409');
+  ok(/November 2026/.test(read('toronto-market-trends.html')) && !/September 2026|August 2026/.test(read('toronto-market-trends.html')) && /\$991,853/.test(read('toronto-market-trends.html')), 'market trends page shows November 2026 and the GTA average $991,853');
 
   const nbrData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'neighbourhoods.json'), 'utf8'));
   const nbrBad = [];
   nbrData.neighbourhoods.forEach(n => { const h = read(n.slug + '.html'); const avg = '$' + n.district.avg.toLocaleString('en-CA');
-    if (!/September 2026/.test(h) || /July 2026|August 2026/.test(h) || !h.includes('District ' + n.district.code) || !h.includes(avg) || !/across <strong>\d+<\/strong> sales/.test(h) || !/Typical price ranges/.test(h)) nbrBad.push(n.slug); });
-  ok(nbrData.neighbourhoods.length === 12 && nbrBad.length === 0, 'all 12 neighbourhood pages show the TRREB September 2026 district figures and label the price ranges as estimates: ' + nbrBad.join(', '));
+    if (!/November 2026/.test(h) || /September 2026|October 2026|July 2026|August 2026/.test(h) || !h.includes('District ' + n.district.code) || !h.includes(avg) || !/across <strong>\d+<\/strong> sales/.test(h) || !/Typical price ranges/.test(h)) nbrBad.push(n.slug); });
+  ok(nbrData.neighbourhoods.length === 12 && nbrBad.length === 0, 'all 12 neighbourhood pages show the TRREB November 2026 district figures and label the price ranges as estimates: ' + nbrBad.join(', '));
 
   section('Brokerage name');
   ok(!htmlFiles.some(f => /Realty Plus/i.test(read(f))) && !/Realty Plus/i.test(fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8')), 'the brokerage is always named Smart Brokerages (no "Realty Plus" anywhere)');
@@ -328,6 +332,33 @@ function serve() {
   ok(devReqs.some(u => u.startsWith('POST ' + base)) && await p.isVisible('#form-success'), 'non-live host: form still posts to Netlify Forms and shows success');
   await p._ctx.close();
 
+
+  section('Cookie settings (opt-out, no pop-up)');
+  {
+    const trackers = p => p.evaluate(() => ({ ga: !!document.querySelector('script[src*="googletagmanager.com"]'), hs: !!document.querySelector('script[src*="hs-scripts.com"]'), cl: !!document.querySelector('script[src*="clarity.ms"]') }));
+    p = await open(390, null, false, false); await p.goto(base + '/Index.html'); await p.waitForTimeout(500);
+    const t1 = await trackers(p);
+    ok(!(await p.locator('#hc-consent').count()) && t1.ga && t1.hs && t1.cl, 'first visit: no pop-up, and tracking runs by default (implied consent)');
+    await p.evaluate(() => document.querySelector('.foot-cookie-btn').click()); await p.waitForTimeout(200);
+    const btnH = await p.locator('.hc-consent-btn').evaluateAll(b => b.map(x => Math.round(x.getBoundingClientRect().height)));
+    ok(await p.locator('#hc-consent').isVisible() && btnH.length === 2 && btnH.every(h => h >= 44), 'footer "Cookie settings" opens the notice with Decline and Accept (44px+)');
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'cookie notice causes no sideways scrolling at 390px');
+    await p.click('.hc-consent-btn[data-c="declined"]'); await p.waitForTimeout(200);
+    ok(!(await p.locator('#hc-consent').count()) && (await p.evaluate(() => localStorage.getItem('hc_consent'))) === 'declined' && (await p.evaluate(() => window['ga-disable-G-068EB5V10X'])) === true, 'Decline hides the notice, saves the choice and switches Google Analytics off');
+    await p.reload(); await p.waitForTimeout(400);
+    const t2 = await trackers(p);
+    ok(!t2.ga && !t2.hs && !t2.cl && !(await p.locator('#hc-consent').count()), 'after declining, Google Analytics, HubSpot tracking and Clarity do not load and the notice stays away');
+    await p.evaluate(() => document.querySelector('.foot-cookie-btn').click()); await p.waitForTimeout(200);
+    await p.evaluate(() => document.querySelector('.foot-cookie-btn').click()); await p.waitForTimeout(200);
+    ok(await p.locator('#hc-consent').isVisible(), 'Cookie settings reopens the notice after declining');
+    await p.click('.hc-consent-btn[data-c="accepted"]'); await p.reload(); await p.waitForTimeout(400);
+    const t3 = await trackers(p);
+    ok(t3.ga && t3.hs && t3.cl && !(await p.locator('#hc-consent').count()), 'Accept after declining turns tracking back on from the next page');
+    await p._ctx.close();
+    p = await open(1280, null, false, false); await p.goto(base + '/Index.html'); await p.waitForTimeout(400);
+    ok(!(await p.locator('#hc-consent').count()) && (await p.locator('.foot-cookie-btn').count()) === 1, 'desktop: no pop-up, and the footer has Cookie settings');
+    await p._ctx.close();
+  }
   section('Privacy policy');
   p = await open(); await p.goto(base + '/privacy.html'); ok(/test different wording on buttons/.test(await p.textContent('body')), 'discloses the button test'); await p._ctx.close();
 

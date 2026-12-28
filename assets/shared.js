@@ -21,7 +21,7 @@ var hcAbVariant = null;
     try { v = localStorage.getItem(key); } catch (e) {}
     if (v !== 'A' && v !== 'B') {
       v = Math.random() < 0.5 ? 'A' : 'B';
-      try { localStorage.setItem(key, v); } catch (e) {}
+      if (!window.HC_DECLINED) { try { localStorage.setItem(key, v); } catch (e) {} }
     }
     hcAbVariant = test + ':' + v;
     if (v === 'B') {
@@ -422,4 +422,65 @@ document.addEventListener('click', function (e) {
   else wrapWideTables();
   window.addEventListener('load', wrapWideTables);
   window.addEventListener('resize', later);
+})();
+
+// Footer "Common questions": open on desktop, collapsed (tap to open) on phones
+(function () {
+  function setFooterQa() {
+    var d = document.getElementById('foot-qa');
+    if (d && window.matchMedia && window.matchMedia('(min-width:769px)').matches) d.open = true;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setFooterQa); else setFooterQa();
+})();
+
+// ── Cookie notice ─────────────────────────────────────────────────────────
+// Tracking (Google Analytics, Microsoft Clarity, HubSpot tracking) runs by default; a visitor can opt out through
+// "Cookie settings" in the footer (no pop-up on arrival). The choice is kept in this browser (localStorage "hc_consent": "accepted" or "declined").
+// Declining stops the trackers on this page right away and keeps them from loading on later pages (see head.html).
+(function () {
+  var KEY = 'hc_consent';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function clearTrackingCookies() {
+    var host = location.hostname.split('.'), domains = [location.hostname, '.' + location.hostname];
+    if (host.length > 2) domains.push('.' + host.slice(-2).join('.'));
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (/^(_ga|_gid|_gat|_clck|_clsk|CLID|MUID|ANONCHK|SM|__hs|hubspotutk|messagesUtk)/.test(n)) {
+        domains.forEach(function (d) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + d; });
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      }
+    });
+  }
+  function stopTrackers() {
+    window.HC_DECLINED = true;
+    window['ga-disable-G-068EB5V10X'] = true;
+    try { if (typeof window.clarity === 'function') { window.clarity('consent', false); window.clarity('stop'); } } catch (e) {}
+    try { window._hsq = window._hsq || []; window._hsq.push(['doNotTrack']); } catch (e) {}
+    clearTrackingCookies();
+  }
+  function hide() { var b = document.getElementById('hc-consent'); if (b) b.parentNode.removeChild(b); }
+  function show() {
+    if (document.getElementById('hc-consent')) return;
+    var b = document.createElement('div');
+    b.id = 'hc-consent'; b.className = 'hc-consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookie notice');
+    b.innerHTML =
+      '<p class="hc-consent-title">Cookies and site analytics</p>' +
+      '<p class="hc-consent-text">We use Google Analytics, Microsoft Clarity and HubSpot to see which pages are used and what is clicked, so we can improve the site. ' +
+      'These tools set cookies in your browser. If you decline, they stop and the site works the same. You can change your answer any time under Cookie settings in the footer. ' +
+      '<a href="/privacy.html#cookies">Privacy &amp; cookies</a></p>' +
+      '<div class="hc-consent-btns"><button type="button" class="hc-consent-btn" data-c="declined">Decline</button>' +
+      '<button type="button" class="hc-consent-btn" data-c="accepted">Accept</button></div>';
+    b.addEventListener('click', function (e) {
+      var c = e.target && e.target.getAttribute && e.target.getAttribute('data-c');
+      if (!c) return;
+      set(c);
+      if (c === 'declined') stopTrackers();
+      hide();
+    });
+    document.body.appendChild(b);
+    var first = b.querySelector('.hc-consent-btn'); if (first && window.matchMedia && window.matchMedia('(pointer:fine)').matches) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  window.hcOpenConsent = function () { hide(); show(); };
+  // No pop-up on arrival: the notice only opens when a visitor taps "Cookie settings" in the footer.
 })();

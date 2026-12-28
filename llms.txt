@@ -12,7 +12,7 @@ Laleh Mousavi is the licensed RECO realtor representing buyers, registered with 
 - All offers are free and unlimited
 - The buyer representation agreement is signed at offer stage, not before showings — buyers can walk away at any time before that with no commitment
 - Cashback is written into the buyer representation agreement before any offer is made
-- Cashback is paid after closing, typically within a few weeks
+- Cashback is paid after closing
 - Cashback is generally treated by the CRA as a reduction in purchase price, not taxable income, for primary residences
 - A seller listing service is also offered at a flat {{SELLER_FEE}} + HST fee
 - Serves Toronto, Mississauga, Etobicoke, Scarborough, North York, Vaughan, Oakville, Markham, Richmond Hill, and Brampton
